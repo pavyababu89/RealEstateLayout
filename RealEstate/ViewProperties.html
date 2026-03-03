@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Properties Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background-color: #E5E8EB;
+        }
+
+        .header {
+            background-color: #E5E8EB;
+            padding: 18px 0;
+            position: relative;
+        }
+
+        /* Soft smudge effect */
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.08), transparent);
+            pointer-events: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Push everything after logo to right */
+        .nav {
+            margin-left: auto;
+        }
+
+        /* Space between nav and button */
+        .header-btn {
+            margin-left: 25px;
+        }
+
+        /* ===== Logo ===== */
+        .logo {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 22px;
+            height: 22px;
+        }
+
+        .square {
+            position: absolute;
+            background-color: #111;
+        }
+
+        .square.small {
+            width: 8px;
+            height: 8px;
+            top: 0;
+            left: 0;
+        }
+
+        .square.big {
+            width: 14px;
+            height: 14px;
+            bottom: 0;
+            right: 0;
+        }
+
+        .logo span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        /* ===== Navigation ===== */
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #222;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        /* Active Link */
+        .nav a.active {
+            color: #2563EB;
+            border-bottom: 2px solid #2563EB;
+            padding-bottom: 4px;
+        }
+
+        .nav a:hover {
+            color: #2563EB;
+        }
+
+        /* ===== Button ===== */
+        .btn-primary {
+            background-color: #084cf8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #1E4FD8;
+        }
+
+        /* PROPERTIES */
+        h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #111;
+        margin-bottom: 20px;
+        margin-top: 50px;
+        margin-left: 30px;
+        }
+
+        .filters {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+        margin-left: 30px;
+        }
+
+        .filter-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        background: #fff;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.88rem;
+        color: #111;
+        cursor: pointer;
+        transition: background 0.2s;
+        }
+
+        .filter-btn:hover { background: #f3f4f6; }
+
+        .filter-btn svg {
+        width: 14px;
+        height: 14px;
+        stroke: #555;
+        fill: none;
+        stroke-width: 2;
+        }
+    
+        .properties-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        margin-bottom: 48px;
+    }
+
+        .property-card {
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+        max-width: 300px;   /* prevents over stretching */
+        width: 100%;
+        margin-left: 30px;
+        }
+
+        .property-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .property-card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        display: block;
+        }
+
+        .property-info {
+        padding: 12px 14px 14px;
+        }
+
+        .property-price {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #111;
+        margin-bottom: 4px;
+        }
+
+        .property-meta {
+        font-size: 14px;
+        color: #6b7280;
+        }
+
+        .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 50px;
+        }
+
+        .page-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: none;
+        background: transparent;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.9rem;
+        color: #444;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+        }
+
+        .page-btn:hover { background: #e0e3e8; }
+
+        .page-btn.active {
+        background: #2196f3;
+        color: #fff;
+        font-weight: 600;
+        }
+
+        .page-arrow {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+        }
+
+        .page-arrow:hover { background: #e0e3e8; }
+
+        .page-arrow svg {
+        width: 16px;
+        height: 16px;
+        stroke: #444;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        }
+            
+            /* FOOTER */
+            footer {
+            background-color: #c9d4e8;
+            padding: 50px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+
+            }
+
+            .footer-links {
+            display: flex;
+            gap: 100px;
+            flex-wrap: wrap;
+            justify-content: center;
+            }
+
+            .footer-links a {
+            text-decoration: none;
+            color: #1a1f2e;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: opacity 0.2s;
+            }
+
+            .footer-links a:hover {
+            opacity: 0.6;
+            }
+
+            .footer-socials {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            }
+
+            .footer-socials a {
+            color: #1a1f2e;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s;
+            }
+
+            .footer-socials a:hover {
+            opacity: 0.6;
+            }
+
+            .footer-socials svg {
+            width: 22px;
+            height: 22px;
+            }
+
+            .footer-copy {
+            font-size: 16px;
+            color: #1a1f2e;
+            opacity: 0.85;
+            }
+            .property-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+          }
+          /* ===================================== */
+/* 💻 Large Screens (1200px and below) */
+/* ===================================== */
+@media (max-width: 1200px) {
+
+    .properties-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .property-card {
+        margin-left: 0;
+        max-width: 100%;
+    }
+}
+
+
+/* ===================================== */
+/* 💻 Tablets (992px and below) */
+/* ===================================== */
+@media (max-width: 992px) {
+
+    .properties-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .property-card {
+        margin-left: 0;
+    }
+
+    h1 {
+        margin-left: 20px;
+    }
+
+    .filters {
+        margin-left: 20px;
+    }
+}
+
+
+/* ===================================== */
+/* 📱 Mobile Devices (768px and below) */
+/* ===================================== */
+@media (max-width: 768px) {
+
+    /* Header */
+    .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .nav {
+        width: 100%;
+    }
+
+    .nav ul {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .header-btn {
+        margin-left: 0;
+    }
+
+    /* Properties */
+    .properties-grid {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-left: 20px;
+    }
+
+    .filters {
+        flex-direction: column;
+        gap: 10px;
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .filter-btn {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    /* Pagination */
+    .pagination {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* Footer */
+    .footer-links {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .footer-copy {
+        text-align: center;
+        font-size: 14px;
+    }
+}
+
+
+/* ===================================== */
+/* 📱 Small Mobile (480px and below) */
+/* ===================================== */
+@media (max-width: 480px) {
+
+    .logo span {
+        font-size: 18px;
+    }
+
+    .property-price {
+        font-size: 0.95rem;
+    }
+
+    .property-meta {
+        font-size: 13px;
+    }
+
+    .page-btn,
+    .page-arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+
+            <!-- Logo -->
+            <a href="Home.html" class="logo">
+                <div class="logo-icon">
+                    <div class="square small"></div>
+                    <div class="square big"></div>
+                </div>
+                <span>FindHome</span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="nav">
+                <ul>
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="ViewProperties.html" class="active">Properties</a></li>
+                    <li><a href="BuyProperties.html">Buy</a></li>
+                    <li><a href="Rent.html">Rent</a></li>
+                    <li><a href="Agent.html">Agent</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Button -->
+            <div class="header-btn">
+                <a href="#" class="btn-primary">View Properties</a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- PROPERTIES -->
+     <h1>Properties for Sale</h1>
+
+  <div class="filters">
+    <button class="filter-btn">Location <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <button class="filter-btn">Price range <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <button class="filter-btn">Property type <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <button class="filter-btn">Bedrooms <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <button class="filter-btn">Sort: Newest <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+  </div>
+
+  <div class="properties-grid">
+
+   <a href="Maple.html" class="property-link">
+  <div class="property-card">
+    <img src="prop1.jpg" alt="Property"/>
+    <div class="property-info">
+      <div class="property-price">$675,000</div>
+      <div class="property-meta">2 beds · 2 baths · 1,200 sq ft</div>
+    </div>
+  </div>
+</a>
+
+    <div class="property-card">
+      <img src="prop2.jpg" alt="Property"/>
+      <div class="property-info">
+        <div class="property-price">$850,000</div>
+        <div class="property-meta">3 beds · 2 baths · 1,800 sq ft</div>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <img src="prop3.jpg" alt="Property"/>
+      <div class="property-info">
+        <div class="property-price">$1,200,000</div>
+        <div class="property-meta">4 beds · 3 baths · 2,500 sq ft</div>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <img src="prop4.jpg" alt="Property"/>
+      <div class="property-info">
+        <div class="property-price">$950,000</div>
+        <div class="property-meta">3 beds · 2 baths · 2,000 sq ft</div>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <img src="prop5.jpg" alt="Property"/>
+      <div class="property-info">
+        <div class="property-price">$1,100,000</div>
+        <div class="property-meta">4 beds · 3 baths · 2,800 sq ft</div>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <img src="prop6.jpg" alt="Property"/>
+      <div class="property-info">
+        <div class="property-price">$725,000</div>
+        <div class="property-meta">2 beds · 2 baths · 1,300 sq ft</div>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <img src="prop1.jpg" alt="Property"/>
+      <div class="property-info">
+        <div class="property-price">$675,000</div>
+        <div class="property-meta">2 beds · 2 baths · 1,200 sq ft</div>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <img src="prop2.jpg" alt="Property"/>
+      <div class="property-info">
+        <div class="property-price">$850,000</div>
+        <div class="property-meta">3 beds · 2 baths · 1,800 sq ft</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="pagination">
+    <button class="page-arrow">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="page-btn active">1</button>
+    <button class="page-btn">2</button>
+    <button class="page-btn">3</button>
+    <button class="page-btn">4</button>
+    <button class="page-btn">5</button>
+    <button class="page-arrow">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+  
+    <!-- FOOTER -->
+  <footer>
+    <!-- Nav Links -->
+    <nav class="footer-links">
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+    </nav>
+
+    <!-- Social Icons using Lucide -->
+    <div class="footer-socials">
+      <a href="#" aria-label="Twitter">
+        <i data-lucide="twitter" stroke="#1a1f2e" stroke-width="1.6"></i>
+      </a>
+      <a href="#" aria-label="Facebook">
+        <i data-lucide="facebook" stroke="#1a1f2e" stroke-width="1.6"></i>
+      </a>
+      <a href="#" aria-label="Instagram">
+        <i data-lucide="instagram" stroke="#1a1f2e" stroke-width="1.6"></i>
+      </a>
+    </div>
+
+    <!-- Copyright -->
+    <p class="footer-copy">© 2023 FindHome. All rights reserved.</p>
+  </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

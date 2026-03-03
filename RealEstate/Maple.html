@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prop Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background-color: #E5E8EB;
+        }
+
+        .header {
+            background-color: #E5E8EB;
+            padding: 18px 0;
+            position: relative;
+        }
+
+        /* Soft smudge effect */
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.08), transparent);
+            pointer-events: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Push everything after logo to right */
+        .nav {
+            margin-left: auto;
+        }
+
+        /* Space between nav and button */
+        .header-btn {
+            margin-left: 25px;
+        }
+
+        /* ===== Logo ===== */
+        .logo {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 22px;
+            height: 22px;
+        }
+
+        .square {
+            position: absolute;
+            background-color: #111;
+        }
+
+        .square.small {
+            width: 8px;
+            height: 8px;
+            top: 0;
+            left: 0;
+        }
+
+        .square.big {
+            width: 14px;
+            height: 14px;
+            bottom: 0;
+            right: 0;
+        }
+
+        .logo span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        /* ===== Navigation ===== */
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #222;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        /* Active Link */
+        .nav a.active {
+            color: #2563EB;
+            border-bottom: 2px solid #2563EB;
+            padding-bottom: 4px;
+        }
+
+        .nav a:hover {
+            color: #2563EB;
+        }
+
+        /* ===== Button ===== */
+        .btn-primary {
+            background-color: #084cf8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #1E4FD8;
+        }
+        /* PROPERTIES */
+        .property-section {
+        background: #E5E8EB;
+        padding: 60px 0;
+        font-family: 'Public Sans', sans-serif;
+        }
+       
+        .property-container {
+        width: 90%;
+        max-width: 1400px;
+        margin: 0 auto;
+        }
+
+        .breadcrumb {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 20px;
+        }
+        span{
+            color:black;
+        }
+
+        .property-banner {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        }
+
+        .price {
+        font-size: 22px;
+        margin-bottom: 20px;
+        }
+
+        .address {
+        font-size: 16px;
+        color: #000;
+        margin-bottom: 20px;
+        }
+
+        .btn-group {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 40px;
+        }
+
+        .primary-btn {
+        background: #1E5EFF;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        }
+
+        .secondary-btn {
+        background: #fff;
+        border: 1px solid #ccc;
+        padding: 10px 18px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        }
+
+        h3 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        font-size: 22px;
+        font-weight: 700;
+        }
+
+        .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px 60px;
+        margin-bottom: 30px;
+        }
+
+        .label {
+        font-size: 13px;
+        color: #777;
+        margin-bottom: 4px;
+        }
+
+        .amenities {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 30px;
+        }
+
+        .amenities li {
+        position: relative;
+        padding-left: 28px;   /* increase space for bigger square */
+        margin-bottom: 12px;
+        font-size: 16px;
+        }
+
+        .amenities li::before {
+        content: "";
+        width: 15px;
+        height: 15px;
+        background: #1E5EFF;
+        position: absolute;
+        left: 0;
+        top: 50%;                 /* center vertically */
+        transform: translateY(-50%);  /* perfect alignment */
+        border-radius: 3px;
+        }
+
+        .description {
+        font-size: 16px;
+        line-height: 1.7;
+        color: #333;
+        margin-bottom: 30px;
+        }
+
+        .map-img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 10px;
+        }
+        /* FOOTER */
+            footer {
+            background-color: #c9d4e8;
+            padding: 50px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+
+            }
+
+            .footer-links {
+            display: flex;
+            gap: 100px;
+            flex-wrap: wrap;
+            justify-content: center;
+            }
+
+            .footer-links a {
+            text-decoration: none;
+            color: #1a1f2e;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: opacity 0.2s;
+            }
+
+            .footer-links a:hover {
+            opacity: 0.6;
+            }
+
+            .footer-socials {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            }
+
+            .footer-socials a {
+            color: #1a1f2e;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s;
+            }
+
+            .footer-socials a:hover {
+            opacity: 0.6;
+            }
+
+            .footer-socials svg {
+            width: 22px;
+            height: 22px;
+            }
+
+            .footer-copy {
+            font-size: 16px;
+            color: #1a1f2e;
+            opacity: 0.85;
+            }
+            /* ===================================== */
+/* 💻 Tablets (1024px and below) */
+/* ===================================== */
+@media (max-width: 1024px) {
+
+    .property-banner,
+    .map-img {
+        height: 300px;
+    }
+
+    .overview-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 40px;
+    }
+
+    .footer-links {
+        gap: 60px;
+    }
+}
+
+
+/* ===================================== */
+/* 📱 Mobile Devices (768px and below) */
+/* ===================================== */
+@media (max-width: 768px) {
+
+    /* Header */
+    .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .nav {
+        width: 100%;
+    }
+
+    .nav ul {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .header-btn {
+        margin-left: 0;
+    }
+
+    /* Property Section */
+    .property-section {
+        padding: 40px 0;
+    }
+
+    .property-banner,
+    .map-img {
+        height: 250px;
+    }
+
+    .price {
+        font-size: 20px;
+    }
+
+    .address {
+        font-size: 14px;
+    }
+
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+    }
+
+    .overview-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .amenities li {
+        font-size: 15px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    /* Footer */
+    .footer-links {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .footer-copy {
+        text-align: center;
+        font-size: 14px;
+    }
+}
+
+
+/* ===================================== */
+/* 📱 Small Mobile (480px and below) */
+/* ===================================== */
+@media (max-width: 480px) {
+
+    .logo span {
+        font-size: 18px;
+    }
+
+    .property-banner,
+    .map-img {
+        height: 200px;
+    }
+
+    .price {
+        font-size: 18px;
+    }
+
+    h3 {
+        font-size: 18px;
+    }
+
+    .label {
+        font-size: 12px;
+    }
+
+    .amenities li {
+        font-size: 14px;
+    }
+
+    .description {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+
+            <!-- Logo -->
+             <a href="Home.html" class="logo">
+                <div class="logo-icon">
+                    <div class="square small"></div>
+                    <div class="square big"></div>
+                </div>
+                <span>FindHome</span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="nav">
+                <ul>
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="ViewProperties.html" class="active">Properties</a></li>
+                    <li><a href="BuyProperties.html">Buy</a></li>
+                    <li><a href="Rent.html">Rent</a></li>
+                    <li><a href="Agent.html">Agent</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Button -->
+            <div class="header-btn">
+                <a href="ViewProperties.html" class="btn-primary">View Properties</a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- PROPERTIES -->
+     <section class="property-section">
+  <div class="property-container">
+
+    <!-- Breadcrumb -->
+    <p class="breadcrumb">Home / <span>123 Maple Street</span></p>
+
+    <!-- Banner Image -->
+    <img class="property-banner"
+      src="maple.jpg"
+      alt="House">
+
+    <!-- Price & Address -->
+    <h2 class="price">$850,000</h2>
+    <p class="address">123 Maple Street, Anytown, CA 91234</p>
+
+    <!-- Buttons -->
+    <div class="btn-group">
+      <button class="primary-btn">Contact Agent</button>
+      <button class="secondary-btn">Book Visit</button>
+    </div>
+
+    <!-- Property Overview -->
+    <h3>Property Overview</h3>
+
+    <div class="overview-grid">
+      <div>
+        <p class="label">Property Type</p>
+        <p>Single Family Home</p>
+      </div>
+
+      <div>
+        <p class="label">Bedrooms</p>
+        <p>4</p>
+      </div>
+
+      <div>
+        <p class="label">Bathrooms</p>
+        <p>3</p>
+      </div>
+
+      <div>
+        <p class="label">Size</p>
+        <p>2,500 sq ft</p>
+      </div>
+
+      <div>
+        <p class="label">Year Built</p>
+        <p>2015</p>
+      </div>
+
+      <div>
+        <p class="label">Parking</p>
+        <p>2-Car Garage</p>
+      </div>
+    </div>
+
+    <!-- Amenities -->
+    <h3>Amenities</h3>
+
+    <ul class="amenities">
+      <li>Central Air Conditioning</li>
+      <li>Fireplace</li>
+      <li>Hardwood Floors</li>
+      <li>Stainless Steel Appliances</li>
+      <li>Walk-in Closet</li>
+      <li>Backyard</li>
+    </ul>
+
+    <!-- Description -->
+    <h3>Description</h3>
+    <p class="description">
+      Welcome to this stunning 4-bedroom, 3-bathroom single-family home located in the desirable Anytown neighborhood.
+      Built in 2015, this property boasts 2,500 sq ft of living space, featuring a modern kitchen with stainless steel appliances,
+      hardwood floors throughout, and a cozy fireplace in the living room. The master suite includes a walk-in closet and en-suite bathroom.
+      Enjoy the convenience of a 2-car garage and a spacious backyard perfect for entertaining. This home is equipped with central air
+      conditioning for year-round comfort. Don't miss the opportunity to make this your dream home!
+    </p>
+
+    <!-- Map -->
+    <h3>Location</h3>
+    <img class="map-img" src="map.png" alt="Map">
+
+  </div>
+</section>
+
+    <!-- FOOTER -->
+  <footer>
+    <!-- Nav Links -->
+    <nav class="footer-links">
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+    </nav>
+
+    <!-- Social Icons using Lucide -->
+    <div class="footer-socials">
+      <a href="#" aria-label="Twitter">
+        <i data-lucide="twitter" stroke="#1a1f2e" stroke-width="1.6"></i>
+      </a>
+      <a href="#" aria-label="Facebook">
+        <i data-lucide="facebook" stroke="#1a1f2e" stroke-width="1.6"></i>
+      </a>
+      <a href="#" aria-label="Instagram">
+        <i data-lucide="instagram" stroke="#1a1f2e" stroke-width="1.6"></i>
+      </a>
+    </div>
+
+    <!-- Copyright -->
+    <p class="footer-copy">© 2023 FindHome. All rights reserved.</p>
+  </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

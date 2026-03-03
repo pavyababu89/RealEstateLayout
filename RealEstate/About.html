@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background-color: #E5E8EB;
+        }
+
+        .header {
+            background-color: #E5E8EB;
+            padding: 18px 0;
+            position: relative;
+        }
+
+        /* Soft smudge effect */
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.08), transparent);
+            pointer-events: none;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Push everything after logo to right */
+        .nav {
+            margin-left: auto;
+        }
+
+        /* Space between nav and button */
+        .header-btn {
+            margin-left: 25px;
+        }
+
+        /* ===== Logo ===== */
+         .logo {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 22px;
+            height: 22px;
+        }
+
+        .square {
+            position: absolute;
+            background-color: #111;
+        }
+
+        .square.small {
+            width: 8px;
+            height: 8px;
+            top: 0;
+            left: 0;
+        }
+
+        .square.big {
+            width: 14px;
+            height: 14px;
+            bottom: 0;
+            right: 0;
+        }
+
+        .logo span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        /* ===== Navigation ===== */
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #222;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        /* Active Link */
+        .nav a.active {
+            color: #2563EB;
+            border-bottom: 2px solid #2563EB;
+            padding-bottom: 4px;
+        }
+
+        .nav a:hover {
+            color: #2563EB;
+        }
+
+        /* ===== Button ===== */
+        .btn-primary {
+            background-color: #084cf8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #1E4FD8;
+        }
+        /* ABOUT SECTION */
+        .about-section {
+            background: #E5E8EB;
+            padding: 70px 0;
+            font-family: 'Public Sans', sans-serif;
+            }
+
+            .about-container {
+            width: 80%;
+            max-width: 1400px;
+            margin: 0 auto;
+            }
+
+            .about-section h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            }
+
+            .about-section h3 {
+            font-size: 20px;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            }
+
+            .about-section p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 15px;
+            }
+
+            .custom-list {
+            padding-left: 18px;
+            margin-top: 10px;
+            }
+
+            .custom-list li {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+            color: #333;
+            }
+        /* FOOTER */
+            footer {
+            background-color: #c9d4e8;
+            padding: 50px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+
+            }
+
+            .footer-links {
+            display: flex;
+            gap: 100px;
+            flex-wrap: wrap;
+            justify-content: center;
+            }
+
+            .footer-links a {
+            text-decoration: none;
+            color: #1a1f2e;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: opacity 0.2s;
+            }
+
+            .footer-links a:hover {
+            opacity: 0.6;
+            }
+
+            .footer-socials {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            }
+
+            .footer-socials a {
+            color: #1a1f2e;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s;
+            }
+
+            .footer-socials a:hover {
+            opacity: 0.6;
+            }
+
+            .footer-socials svg {
+            width: 22px;
+            height: 22px;
+            }
+
+            .footer-copy {
+            font-size: 16px;
+            color: #1a1f2e;
+            opacity: 0.85;
+            }
+            /* ============================= */
+        /* 📱 TABLET (max-width: 992px) */
+        /* ============================= */
+
+        @media (max-width: 992px) {
+
+            .container {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .header-btn {
+                margin-left: 0;
+            }
+
+            .about-container {
+                width: 90%;
+            }
+
+        }
+
+
+        /* ============================= */
+        /* 📱 MOBILE (max-width: 768px) */
+        /* ============================= */
+
+        @media (max-width: 768px) {
+
+            /* Header */
+            .container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .nav ul {
+                flex-direction: column;
+                gap: 15px;
+                margin-top: 10px;
+            }
+
+            .header-btn {
+                margin-top: 15px;
+            }
+
+            /* About Section */
+            .about-section {
+                padding: 50px 0;
+            }
+
+            .about-section h2 {
+                font-size: 24px;
+            }
+
+            .about-section h3 {
+                font-size: 18px;
+            }
+
+            .about-section p,
+            .custom-list li {
+                font-size: 15px;
+            }
+
+            /* Footer */
+            .footer-links {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+
+        }
+
+
+        /* ============================= */
+        /* 📱 SMALL MOBILE (max-width: 480px) */
+        /* ============================= */
+
+        @media (max-width: 480px) {
+
+            .about-container {
+                width: 95%;
+            }
+
+            .logo span {
+                font-size: 18px;
+            }
+
+            .btn-primary {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .footer-copy {
+                font-size: 14px;
+                text-align: center;
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+
+            <!-- Logo -->
+            <a href="Home.html" class="logo">
+                <div class="logo-icon">
+                    <div class="square small"></div>
+                    <div class="square big"></div>
+                </div>
+                <span>FindHome</span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="nav">
+                <ul>
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="ViewProperties.html">Properties</a></li>
+                    <li><a href="BuyProperties.html">Buy</a></li>
+                    <li><a href="Rent.html">Rent</a></li>
+                    <li><a href="Agent.html">Agent</a></li>
+                    <li><a href="About.html" class="active">About</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Button -->
+            <div class="header-btn">
+                <a href="ViewProperties.html" class="btn-primary">View Properties</a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ABOUT SECTION -->
+     <section class="about-section">
+  <div class="about-container">
+
+    <h2>About FindHome</h2>
+
+    <p>
+      At FindHome, we're more than just a real estate platform; we're your trusted partner in finding the perfect place to call home. 
+      With a rich history spanning over a decade, we've been dedicated to connecting individuals and families with their dream properties. 
+      Our journey began with a simple vision: to simplify the real estate process and make it accessible to everyone. 
+      Today, we stand as a leading force in the industry, driven by our commitment to excellence, integrity, and innovation.
+    </p>
+
+    <h3>Our Story</h3>
+
+    <p>
+      Founded in 2010 by Sarah Johnson, FindHome emerged from a desire to revolutionize the real estate landscape. 
+      Sarah, a seasoned real estate professional, recognized the need for a platform that prioritized transparency, efficiency, 
+      and customer satisfaction. With a small team of passionate individuals, FindHome embarked on a mission to redefine the 
+      home-buying and selling experience. Over the years, we've grown exponentially, expanding our services and reach while 
+      staying true to our core values.
+    </p>
+
+    <h3>Our Mission & Values</h3>
+
+    <p>
+      At FindHome, our mission is to empower individuals to make informed real estate decisions with confidence. 
+      We believe in providing unparalleled service, fostering trust, and building lasting relationships with our clients. 
+      Our values serve as the guiding principles that shape our actions and interactions:
+    </p>
+
+    <ul class="custom-list">
+      <li><strong>Integrity:</strong> We uphold the highest ethical standards in all our dealings, ensuring honesty and transparency.</li>
+      <li><strong>Excellence:</strong> We strive for excellence in every aspect of our work, from property listings to customer support.</li>
+      <li><strong>Innovation:</strong> We embrace innovation and leverage technology to enhance the real estate experience.</li>
+      <li><strong>Collaboration:</strong> We foster a collaborative environment, working together to achieve common goals and deliver exceptional results.</li>
+      <li><strong>Customer-Centricity:</strong> We prioritize the needs and aspirations of our clients, putting their interests first.</li>
+    </ul>
+
+    <h3>Achievements</h3>
+
+    <p>
+      Throughout our journey, FindHome has achieved numerous milestones and accolades, solidifying our position as a trusted leader in the real estate industry. Some of our notable achievements include:
+    </p>
+
+    <ul class="custom-list">
+      <li>Facilitated successful transactions for thousands of satisfied clients.</li>
+      <li>Received industry recognition for innovation and customer service excellence.</li>
+      <li>Expanded our network of partner agents and brokers nationwide.</li>
+      <li>Implemented cutting-edge technology to streamline the real estate process.</li>
+      <li>Contributed to community development through various initiatives and partnerships.</li>
+    </ul>
+
+  </div>
+</section>
+
+    <!-- FOOTER -->
+  <footer>
+    <!-- Nav Links -->
+    <nav class="footer-links">
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+    </nav>
+
+    <!-- Social Icons using Lucide -->
+    <div class="footer-socials">
+      <a href="#" aria-label="Twitter">
+        <i data-lucide="twitter" stroke="#1a1f2e" stroke-width="1.6"></i>
+      </a>
+      <a href="#" aria-label="Facebook">
+        <i data-lucide="facebook" stroke="#1a1f2e" stroke-width="1.6"></i>
+      </a>
+      <a href="#" aria-label="Instagram">
+        <i data-lucide="instagram" stroke="#1a1f2e" stroke-width="1.6"></i>
+      </a>
+    </div>
+
+    <!-- Copyright -->
+    <p class="footer-copy">© 2023 FindHome. All rights reserved.</p>
+  </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
